@@ -1,0 +1,56 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build Windows Installer and Portable EXE
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win nsis portable --x64 --publish never
+
+      - name: List built files
+        shell: pwsh
+        run: Get-ChildItem -Path dist -Force | Select-Object Name, Length
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Almotawwir-Abdoul-Windows-EXE
+          path: dist/*.exe
+
+      - name: Publish EXE files to Release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: المطور عبدول v1.0.0
+          body: |
+            ## المطور عبدول v1.0.0 — أداة فحص وإصلاح وتحسين النظام والألعاب
+
+            ### التحميل المباشر لنظام Windows
+            - ملف التثبيت (**NSIS Setup**) ونسخة **Portable** بدون تثبيت متوفرة بالأسفل داخل قسم **Assets**.
+            - يمكن أيضًا تحميل `Almotawwir-Abdoul-v1.0.0.zip` (الكود المصدري مع ملفات `start.bat` و `build-exe.bat`).
+          files: |
+            dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

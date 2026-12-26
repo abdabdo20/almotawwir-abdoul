@@ -1,0 +1,56 @@
+{
+  "name": "almotawwir-abdoul",
+  "version": "1.0.0",
+  "description": "المطور عبدول — أداة متقدمة لفحص وإصلاح وتحسين أداء نظام ويندوز والألعاب",
+  "author": "المطور عبدول",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable",
+    "build:dir": "electron-builder --dir"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.abdoul.optimizer",
+    "productName": "المطور عبدول",
+    "copyright": "Copyright © 2026 المطور عبدول",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Almotawwir-Abdoul-Portable-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "Almotawwir-Abdoul-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "المطور عبدول"
+    }
+  }
+}
